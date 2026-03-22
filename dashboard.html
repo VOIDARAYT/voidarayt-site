@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h1 id="welcome"></h1>
+
+<br>
+<button onclick="goToSubscribe()">Go to Subscribe Page</button>
+<br><br>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+// حماية الصفحة
+if (localStorage.getItem("loggedIn") !== "true") {
+  window.location.href = "index.html";
+}
+
+const role = localStorage.getItem("role");
+
+if (role === "admin") {
+  document.getElementById("welcome").innerText = "Welcome Admin";
+} else {
+  document.getElementById("welcome").innerText = "Welcome User";
+}
+
+function goToSubscribe() {
+  window.location.href = "subscribe.html";
+}
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
